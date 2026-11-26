@@ -86,7 +86,6 @@ export const JOURNEY_ENTRIES: JourneyEntry[] = [
     title: 'B.E. in Computer Science and Engineering (Cyber Security)',
     organization: 'K.S.R. College of Engineering, Tiruchengode',
     period: '2025 - 2029',
-    score: 'CGPA: 7.24 / 10',
     description:
       'Pursuing an undergraduate engineering degree specializing in Cyber Security—building strong foundations across computer science, networking, secure software development, and intelligent systems.',
     highlights: [
@@ -103,7 +102,6 @@ export const JOURNEY_ENTRIES: JourneyEntry[] = [
     title: 'Higher Secondary School Leaving Certificate',
     organization: 'Hayagrivas International School, Sivakasi',
     period: '2025',
-    score: 'Percentage: 56.2 / 100',
     description:
       'Completed Higher Secondary education in Sivakasi, building analytical fundamentals and preparing for undergraduate studies in Computer Science and Cyber Security.',
     highlights: [
@@ -119,7 +117,6 @@ export const JOURNEY_ENTRIES: JourneyEntry[] = [
     title: 'Secondary School Leaving Certificate',
     organization: 'The Sivakasi Lions Mat. Hr. Sec. School, Sivakasi',
     period: '2023',
-    score: 'Percentage: 64 / 100',
     description:
       'Completed Secondary School education in Sivakasi, establishing foundational skills in mathematics, science, and computing.',
     highlights: [
