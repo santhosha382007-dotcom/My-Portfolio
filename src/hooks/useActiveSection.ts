@@ -23,7 +23,7 @@ export function useActiveSection(sectionIds: string[]): string {
         }
 
         if (visibleMap.size > 0) {
-          let bestId = activeId;
+          let bestId = sectionIds[0] ?? 'home';
           let bestScore = -1;
           for (const id of sectionIds) {
             const ratio = visibleMap.get(id);

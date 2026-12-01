@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { About } from '../components/About';
-import { MyBusiness } from '../components/MyBusiness';
+import { Achievements } from '../components/Achievements';
 import { Contact } from '../components/Contact';
 import { Experience } from '../components/Experience';
 import { Footer } from '../components/Footer';
@@ -11,9 +11,16 @@ import { Projects } from '../components/Projects';
 import { Skills } from '../components/Skills';
 import { ToastNotice } from '../components/ToastNotice';
 
-export const HomePage: React.FC = () => {
+interface HomePageProps {
+  ambientPaused: boolean;
+  onToggleAmbient: () => void;
+}
+
+export const HomePage: React.FC<HomePageProps> = ({
+  ambientPaused,
+  onToggleAmbient,
+}) => {
   const [notice, setNotice] = useState<string | null>(null);
-  const [ambientPaused, setAmbientPaused] = useState(false);
   const noticeTimerRef = useRef<number | undefined>(undefined);
 
   const showNotice = useCallback((message: string) => {
@@ -48,23 +55,23 @@ export const HomePage: React.FC = () => {
       </a>
 
       <Preloader />
-      <Navbar />
+      <Navbar onNotice={showNotice} ambientPaused={ambientPaused} />
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1} className="outline-none">
         <Hero
           onNotice={showNotice}
           ambientPaused={ambientPaused}
-          onToggleAmbient={() => setAmbientPaused((prev) => !prev)}
+          onToggleAmbient={onToggleAmbient}
         />
         <About />
-        <MyBusiness />
+        <Projects onNotice={showNotice} />
+        <Achievements />
         <Experience />
         <Skills />
-        <Projects onNotice={showNotice} />
         <Contact onNotice={showNotice} />
       </main>
 
-      <Footer onNotice={showNotice} />
+      <Footer onNotice={showNotice} ambientPaused={ambientPaused} />
       <ToastNotice message={notice} onDismiss={dismissNotice} />
     </div>
   );

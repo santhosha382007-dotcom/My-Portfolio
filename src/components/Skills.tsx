@@ -3,9 +3,9 @@ import { motion } from 'framer-motion';
 import {
   Code2,
   Database,
-  Layout,
-  Server,
+  Globe,
   ShieldAlert,
+  Sparkles,
   Terminal,
   Wrench,
 } from 'lucide-react';
@@ -20,9 +20,8 @@ const CATEGORY_ICON_MAP: Record<
   React.ComponentType<{ className?: string }>
 > = {
   programming: Code2,
-  frontend: Layout,
-  backend: Server,
-  database: Database,
+  web: Globe,
+  databases: Database,
   cybersecurity: ShieldAlert,
   tools: Wrench,
 };
@@ -46,11 +45,20 @@ export const Skills: React.FC = () => {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="04 // CAPABILITIES"
-          title="MY TECHNICAL ARSENAL."
-          subtitle="Core languages, web engineering technologies, cybersecurity fundamentals, and everyday development tools used to bring ideas to life."
-        />
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <SectionHeading
+            eyebrow="05 // TECHNICAL SKILLS"
+            title="SKILLS &amp; TECHNOLOGIES."
+            subtitle="Technologies and tools I use in coursework, projects, and internship work, with areas I am currently deepening marked explicitly."
+          />
+
+          <div className="inline-flex items-center gap-2 self-start rounded-full border border-[#D4AF37]/25 bg-[#111111] px-3.5 py-2 text-xs text-[#CFCBC4] lg:self-auto">
+            <Sparkles className="h-3.5 w-3.5 text-[#F2D68A]" aria-hidden="true" />
+            <span>
+              <strong className="text-[#F2D68A]">Learning</strong> = actively practicing
+            </span>
+          </div>
+        </div>
 
         {/* Interactive Skill Category Filter */}
         <div
@@ -108,9 +116,9 @@ export const Skills: React.FC = () => {
               <motion.div
                 key={category.id}
                 layout
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.1 }}
                 transition={{
                   delay: idx * 0.05,
                   duration: 0.45,
@@ -149,9 +157,16 @@ export const Skills: React.FC = () => {
                       className="group/item flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-[#0D0D0F]/90 px-4 py-3 transition-colors duration-200 hover:border-[#D4AF37]/45 hover:bg-[#141312]"
                     >
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#F5F2ED] transition-colors group-hover/item:text-[#F2D68A]">
-                          {skill.name}
-                        </p>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="text-sm font-semibold text-[#F5F2ED] transition-colors group-hover/item:text-[#F2D68A]">
+                            {skill.name}
+                          </p>
+                          {skill.learning && (
+                            <span className="font-mono-tech rounded-full border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-2 py-0.5 text-[10px] font-medium text-[#F2D68A]">
+                              Learning
+                            </span>
+                          )}
+                        </div>
                         <p className="mt-0.5 text-xs text-[#A6A6A6]">{skill.note}</p>
                       </div>
                       <span

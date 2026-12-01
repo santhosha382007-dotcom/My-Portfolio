@@ -23,7 +23,7 @@ export function getMailConfig() {
   const resendApiKey = process.env.RESEND_API_KEY?.trim() || '';
   const resendFrom =
     process.env.RESEND_FROM?.trim() ||
-    'AATHIAA Portfolio <onboarding@resend.dev>';
+    'Santhosh A. Portfolio <onboarding@resend.dev>';
   const resendConfigured = isRealSecret(resendApiKey);
 
   // Option B: Gmail / Custom SMTP (works locally, Vercel, and Render Paid plans)
@@ -161,7 +161,7 @@ function buildEmailContent({ fullName, email, subject, message }, receiverEmail)
   });
 
   const plainText = [
-    'New message from your AATHIAA Portfolio contact form',
+    'New message from your personal portfolio contact form',
     '----------------------------------------------------',
     `Name:    ${safeName}`,
     `Email:   ${safeEmail}`,
@@ -181,7 +181,7 @@ function buildEmailContent({ fullName, email, subject, message }, receiverEmail)
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;margin:0 auto;background-color:#111113;border:1px solid #D4AF37;border-radius:16px;overflow:hidden;">
       <tr>
         <td style="padding:24px 28px;background:linear-gradient(135deg,#A30F20 0%,#141416 100%);border-bottom:1px solid rgba(212,175,55,0.35);">
-          <p style="margin:0;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#F2D68A;">AATHIAA PORTFOLIO // NEW MESSAGE</p>
+          <p style="margin:0;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#F2D68A;">SANTHOSH A. // PORTFOLIO MESSAGE</p>
           <h1 style="margin:8px 0 0;font-size:20px;line-height:1.3;color:#F5F2ED;">${escapeHtml(safeSubject)}</h1>
         </td>
       </tr>
@@ -217,7 +217,7 @@ function buildEmailContent({ fullName, email, subject, message }, receiverEmail)
       </tr>
       <tr>
         <td style="padding:16px 28px;border-top:1px solid rgba(255,255,255,0.08);font-size:11px;color:#8E8E93;">
-          Delivered directly to ${escapeHtml(receiverEmail)} from your AATHIAA portfolio contact bar.
+          Delivered directly to ${escapeHtml(receiverEmail)} from your personal portfolio contact form.
         </td>
       </tr>
     </table>
@@ -292,7 +292,7 @@ export async function sendContactEmail(payload) {
   });
 
   const info = await transporter.sendMail({
-    from: `"AATHIAA Portfolio" <${config.smtpUser}>`,
+    from: `"Santhosh A. Portfolio" <${config.smtpUser}>`,
     to: config.receiverEmail,
     replyTo: `"${content.safeName.replace(/"/g, '')}" <${content.safeEmail}>`,
     subject: content.emailSubject,

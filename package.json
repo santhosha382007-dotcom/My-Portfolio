@@ -1,9 +1,9 @@
 {
-  "name": "aathiaa-portfolio",
+  "name": "santhosh-portfolio",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "AATHIAA — Personal Portfolio Website for Santhosh A. (Cyber Security | Software Engineering | AI Innovation)",
+  "description": "Personal Portfolio Website for Santhosh A. — Cybersecurity Student & Software Developer",
   "scripts": {
     "start": "concurrently -k -n web,api -c cyan,yellow \"vite --port 3003 --host localhost\" \"node server/index.mjs\"",
     "dev": "concurrently -k -n web,api -c cyan,yellow \"vite --port 3003 --host localhost\" \"node server/index.mjs\"",

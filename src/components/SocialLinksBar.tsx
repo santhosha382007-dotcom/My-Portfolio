@@ -8,11 +8,11 @@ interface SocialLinksBarProps {
 }
 
 const ICON_MAP: Record<SocialLink['id'], React.ReactNode> = {
-  github: <Github className="h-[18px] w-[18px]" aria-hidden="true" />,
-  linkedin: <Linkedin className="h-[18px] w-[18px]" aria-hidden="true" />,
-  instagram: <Instagram className="h-[18px] w-[18px]" aria-hidden="true" />,
-  whatsapp: <MessageCircle className="h-[18px] w-[18px]" aria-hidden="true" />,
   email: <Mail className="h-[18px] w-[18px]" aria-hidden="true" />,
+  linkedin: <Linkedin className="h-[18px] w-[18px]" aria-hidden="true" />,
+  github: <Github className="h-[18px] w-[18px]" aria-hidden="true" />,
+  whatsapp: <MessageCircle className="h-[18px] w-[18px]" aria-hidden="true" />,
+  instagram: <Instagram className="h-[18px] w-[18px]" aria-hidden="true" />,
 };
 
 export const SocialLinksBar: React.FC<SocialLinksBarProps> = ({
@@ -28,7 +28,8 @@ export const SocialLinksBar: React.FC<SocialLinksBarProps> = ({
     e.preventDefault();
     if (link.id === 'email') {
       const contactSection = document.getElementById('contact');
-      contactSection?.scrollIntoView({ behavior: 'smooth' });
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      contactSection?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
       onPlaceholderClick?.(
         'Email placeholder active — use the contact form below or configure your email in src/data/profile.ts.',
       );
@@ -105,7 +106,7 @@ export const SocialLinksBar: React.FC<SocialLinksBarProps> = ({
       {PROFILE.socialLinks.map((link) => {
         const isExternal = !link.isPlaceholder && link.href.startsWith('http');
         const classes =
-          'group inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-[#111111]/85 text-[#A6A6A6] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D4AF37]/65 hover:text-[#F2D68A] hover:shadow-[0_0_20px_rgba(212,175,55,0.22)]';
+          'motion-lift group inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-[#111111]/85 text-[#A6A6A6] transition-all duration-300 hover:border-[#D4AF37]/65 hover:text-[#F2D68A] hover:shadow-[0_0_20px_rgba(212,175,55,0.22)]';
 
         if (!link.isPlaceholder && link.href) {
           return (

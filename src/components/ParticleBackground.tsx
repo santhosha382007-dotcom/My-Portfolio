@@ -112,7 +112,7 @@ export const ParticleBackground: React.FC<ParticleBackgroundProps> = ({
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-80"
     >
-      <Particles id="aathiaa-hero-particles" className="h-full w-full" options={options} />
+      <Particles id="hero-particles" className="h-full w-full" options={options} />
     </div>
   );
 };

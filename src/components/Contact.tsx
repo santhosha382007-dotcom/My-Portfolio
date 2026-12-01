@@ -39,7 +39,7 @@ async function sendViaFormSubmit(payload: {
   email: string;
   subject: string;
   message: string;
-  website: string;
+  _honey: string;
 }): Promise<{ ok: boolean; message: string }> {
   const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(PROFILE.contactEmail)}`;
   const response = await fetch(endpoint, {
@@ -54,7 +54,7 @@ async function sendViaFormSubmit(payload: {
       _replyto: payload.email,
       _subject: `[Portfolio Message] ${payload.subject}`,
       message: payload.message,
-      _honey: payload.website,
+      _honey: payload._honey,
       _template: 'table',
       _captcha: 'false',
     }),
@@ -68,7 +68,7 @@ async function sendViaFormSubmit(payload: {
     return {
       ok: true,
       message:
-        'Thank you for reaching out. Your message has been sent directly to Santhosh A. We will get back to you shortly.',
+        'Thank you for reaching out. Your message has been sent directly to Santhosh A. I will get back to you shortly.',
     };
   }
 
@@ -94,7 +94,7 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
     email: '',
     subject: '',
     message: '',
-    website: '',
+    _honey: '',
   });
 
   const [submitState, setSubmitState] = useState<SubmitState>({
@@ -202,7 +202,6 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
       }
     };
 
-    // Initialize every field at aria-invalid="false"
     form.querySelectorAll('input, textarea').forEach((el) => {
       el.setAttribute('aria-invalid', 'false');
     });
@@ -292,7 +291,6 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
     const form = formRef.current;
     if (!form) return;
 
-    // Trigger native constraint validation & move focus to first invalid field
     if (!form.checkValidity()) {
       const firstInvalid = form.querySelector<
         HTMLInputElement | HTMLTextAreaElement
@@ -307,12 +305,12 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
       email: formData.email.trim(),
       subject: formData.subject.trim(),
       message: formData.message.trim(),
-      website: formData.website,
+      _honey: formData._honey,
     };
 
     setSubmitState({
       status: 'submitting',
-      message: 'Delivering your message securely to Santhosh A...',
+      message: 'Sending your message to Santhosh A...',
     });
 
     const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
@@ -341,14 +339,14 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
           message:
             data.message && !data.message.includes('@')
               ? data.message
-              : 'Thank you for reaching out. Your message has been delivered directly to Santhosh A. We will get back to you shortly.',
+              : 'Thank you for reaching out. Your message has been delivered directly to Santhosh A. I will get back to you shortly.',
         });
         setFormData({
           fullName: '',
           email: '',
           subject: '',
           message: '',
-          website: '',
+          _honey: '',
         });
         form.reset();
         return;
@@ -378,7 +376,6 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
           data.error || 'Unable to send your message via the contact server.';
       }
     } catch {
-      // Backend server unavailable (e.g., static hosting) — fall back to direct mail relay
       shouldTryDirectFallback = true;
     }
 
@@ -394,7 +391,7 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
           email: '',
           subject: '',
           message: '',
-          website: '',
+          _honey: '',
         });
         form.reset();
         return;
@@ -407,7 +404,7 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
       status: 'error',
       message:
         backendErrorMessage ||
-        'Unable to send your message right now. Please try again shortly or use direct messaging channels.',
+        'Unable to send your message right now. Please try again shortly or use the Direct Channels links.',
     });
   };
 
@@ -432,56 +429,51 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
       id="contact"
       className="relative overflow-hidden border-t border-white/6 bg-[#080808] py-24 sm:py-28"
     >
-      {/* Ambient red/gold glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-[-8rem] bottom-[-6rem] h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(163,15,32,0.28)_0%,rgba(212,175,55,0.1)_48%,transparent_72%)] blur-3xl"
       />
 
-      {/* Single polite live region for deferred field error announcements */}
       <div ref={announcerRef} aria-live="polite" className="visually-hidden" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="06 // CONNECT"
-          title="LET'S BUILD SOMETHING INTELLIGENT."
-          subtitle="Have an idea, a project or an opportunity? Let's connect and turn it into something meaningful."
+          eyebrow="06 // CONTACT"
+          title="GET IN TOUCH."
+          subtitle="Open to internships, academic collaborations, cybersecurity discussions, and software project opportunities."
         />
 
         <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Direct Channels */}
           <motion.div
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 1, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col justify-between gap-6 lg:col-span-5"
           >
-            <div className="space-y-6">
-              <div className="gold-card rounded-3xl p-6">
-                <div className="flex items-center gap-2.5">
-                  <ShieldCheck className="h-5 w-5 text-[#D4AF37]" aria-hidden="true" />
-                  <h3 className="font-display text-lg font-bold text-[#F5F2ED]">
-                    Direct Channels
-                  </h3>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-[#A6A6A6]">
-                  Open to academic collaborations, cybersecurity discussions, software
-                  engineering projects, and internship conversations.
-                </p>
+            <div className="gold-card rounded-3xl p-6">
+              <div className="flex items-center gap-2.5">
+                <ShieldCheck className="h-5 w-5 text-[#D4AF37]" aria-hidden="true" />
+                <h3 className="font-display text-lg font-bold text-[#F5F2ED]">
+                  Direct Channels
+                </h3>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-[#A6A6A6]">
+                Reach me directly via email, LinkedIn, GitHub, or messaging below.
+              </p>
 
-                <div className="mt-5">
-                  <SocialLinksBar onPlaceholderClick={onNotice} variant="detailed" />
-                </div>
+              <div className="mt-5">
+                <SocialLinksBar onPlaceholderClick={onNotice} variant="detailed" />
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Validated Contact Form */}
+          {/* Right Column: Validated Contact Form (no optional Website field) */}
           <motion.div
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 1, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{ delay: 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7"
           >
@@ -491,16 +483,16 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
               noValidate
               className="gold-card rounded-3xl p-6 sm:p-8"
             >
-              {/* Invisible honeypot field to filter automated bots */}
+              {/* Invisible anti-spam honeypot */}
               <div className="visually-hidden" aria-hidden="true">
-                <label htmlFor={`${idPrefix}-website`}>Website</label>
+                <label htmlFor={`${idPrefix}-honey`}>Leave blank</label>
                 <input
-                  id={`${idPrefix}-website`}
-                  name="website"
+                  id={`${idPrefix}-honey`}
+                  name="_honey"
                   type="text"
                   tabIndex={-1}
                   autoComplete="off"
-                  value={formData.website}
+                  value={formData._honey}
                   onChange={handleFieldChange}
                 />
               </div>
@@ -527,17 +519,16 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
                     required
                     minLength={2}
                     autoComplete="name"
+                    enterKeyHint="next"
                     aria-describedby={nameHintId}
                     data-error={nameErrorId}
                     value={formData.fullName}
                     onChange={handleFieldChange}
-                    placeholder="e.g. Alex Rivera"
+                    placeholder="e.g. Priya Sharma"
                     className="aathiaa-input"
                   />
                   <div id={nameErrorId} className="field-error-msg">
-                    <span role="img" aria-label="Error" className="mt-0.5 shrink-0">
-                      <AlertCircle className="h-4 w-4" aria-hidden="true" />
-                    </span>
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Please enter your full name (at least 2 characters).</span>
                   </div>
                 </div>
@@ -560,8 +551,13 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
                     id={emailId}
                     name="email"
                     type="email"
+                    inputMode="email"
                     required
                     autoComplete="email"
+                    autoCorrect="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    enterKeyHint="next"
                     aria-describedby={emailHintId}
                     data-error={emailErrorId}
                     value={formData.email}
@@ -570,9 +566,7 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
                     className="aathiaa-input"
                   />
                   <div id={emailErrorId} className="field-error-msg">
-                    <span role="img" aria-label="Error" className="mt-0.5 shrink-0">
-                      <AlertCircle className="h-4 w-4" aria-hidden="true" />
-                    </span>
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>
                       Enter a valid email address in the format you@example.com.
                     </span>
@@ -600,6 +594,7 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
                   type="text"
                   required
                   minLength={3}
+                  enterKeyHint="next"
                   aria-describedby={subjectHintId}
                   data-error={subjectErrorId}
                   value={formData.subject}
@@ -608,9 +603,7 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
                   className="aathiaa-input"
                 />
                 <div id={subjectErrorId} className="field-error-msg">
-                  <span role="img" aria-label="Error" className="mt-0.5 shrink-0">
-                    <AlertCircle className="h-4 w-4" aria-hidden="true" />
-                  </span>
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Please provide a clear subject (at least 3 characters).</span>
                 </div>
               </div>
@@ -627,8 +620,7 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
                   id={messageHintId}
                   className="mt-1 mb-2 block text-xs text-[#A6A6A6]"
                 >
-                  Share details about your idea, project scope, or opportunity (minimum
-                  10 characters).
+                  Share details about your idea, project scope, or opportunity (minimum 10 characters).
                 </span>
                 <textarea
                   id={messageId}
@@ -640,16 +632,13 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
                   data-error={messageErrorId}
                   value={formData.message}
                   onChange={handleFieldChange}
-                  placeholder="Tell me about what you'd like to build or discuss..."
+                  placeholder="Tell me about what you'd like to discuss..."
                   className="aathiaa-input resize-y"
                 />
                 <div id={messageErrorId} className="field-error-msg">
-                  <span role="img" aria-label="Error" className="mt-0.5 shrink-0">
-                    <AlertCircle className="h-4 w-4" aria-hidden="true" />
-                  </span>
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>
-                    Please enter a message with at least 10 characters so I can respond
-                    meaningfully.
+                    Please enter a message with at least 10 characters so I can respond meaningfully.
                   </span>
                 </div>
               </div>
@@ -688,7 +677,7 @@ export const Contact: React.FC<ContactProps> = ({ onNotice }) => {
                 <button
                   type="submit"
                   disabled={submitState.status === 'submitting'}
-                  className="group inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border border-[#D4AF37]/65 bg-gradient-to-r from-[#A30F20] via-[#B81326] to-[#870C1A] px-7 py-3.5 text-sm font-semibold tracking-wide text-[#F5F2ED] shadow-[0_10px_28px_rgba(163,15,32,0.42)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F2D68A] hover:shadow-[0_14px_34px_rgba(224,32,53,0.48)] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
+                  className="motion-lift group inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border border-[#D4AF37]/65 bg-gradient-to-r from-[#A30F20] via-[#B81326] to-[#870C1A] px-7 py-3.5 text-sm font-semibold tracking-wide text-[#F5F2ED] shadow-[0_10px_28px_rgba(163,15,32,0.42)] transition-all duration-300 hover:border-[#F2D68A] hover:shadow-[0_14px_34px_rgba(224,32,53,0.48)] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
                 >
                   {submitState.status === 'submitting' ? (
                     <>

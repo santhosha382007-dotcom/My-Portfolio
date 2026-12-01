@@ -1,15 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUp, Mail } from 'lucide-react';
-import { NAV_ITEMS, PROFILE } from '../data/profile';
+import { ArrowUp, ArrowUpRight, Mail } from 'lucide-react';
+import { BUSINESS_LINK, NAV_ITEMS, PROFILE } from '../data/profile';
 import { BrandMark } from './BrandMark';
 import { SocialLinksBar } from './SocialLinksBar';
 
 interface FooterProps {
   onNotice?: (message: string) => void;
+  ambientPaused?: boolean;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNotice }) => {
+export const Footer: React.FC<FooterProps> = ({
+  onNotice,
+  ambientPaused = false,
+}) => {
   const [showFloatingTop, setShowFloatingTop] = useState(false);
   const currentYear = new Date().getFullYear();
 
@@ -23,8 +27,15 @@ export const Footer: React.FC<FooterProps> = ({ onNotice }) => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const prefersInstantScroll = () =>
+    ambientPaused ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({
+      top: 0,
+      behavior: prefersInstantScroll() ? 'auto' : 'smooth',
+    });
   };
 
   const handleNavClick = (
@@ -33,7 +44,16 @@ export const Footer: React.FC<FooterProps> = ({ onNotice }) => {
   ) => {
     event.preventDefault();
     const target = document.getElementById(href.replace('#', ''));
-    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    target?.scrollIntoView({
+      behavior: prefersInstantScroll() ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  };
+
+  const handleBusinessNotice = () => {
+    onNotice?.(
+      `${BUSINESS_LINK.companyName} website is launching separately soon.`,
+    );
   };
 
   return (
@@ -41,14 +61,14 @@ export const Footer: React.FC<FooterProps> = ({ onNotice }) => {
       <footer className="relative border-t border-[#D4AF37]/20 bg-[#060607] pt-16 pb-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 pb-12 lg:grid-cols-12 lg:items-center">
-            {/* Brand & Tagline */}
+            {/* Brand, Tagline & Verified Email */}
             <div className="lg:col-span-5">
               <BrandMark size="md" showTagline />
               <p className="mt-4 max-w-md text-base font-medium text-[#F2D68A]">
                 &ldquo;{PROFILE.tagline}&rdquo;
               </p>
               <p className="mt-2 text-xs tracking-wide text-[#A6A6A6]">
-                {PROFILE.positioning}
+                {PROFILE.headline}
               </p>
               <a
                 href={`mailto:${PROFILE.contactEmail}`}
@@ -61,10 +81,7 @@ export const Footer: React.FC<FooterProps> = ({ onNotice }) => {
             </div>
 
             {/* Footer Navigation Links */}
-            <nav
-              aria-label="Footer navigation"
-              className="lg:col-span-4"
-            >
+            <nav aria-label="Footer" className="lg:col-span-4">
               <p className="font-mono-tech mb-3 text-[11px] tracking-[0.24em] text-[#D4AF37] uppercase">
                 Navigation
               </p>
@@ -80,6 +97,31 @@ export const Footer: React.FC<FooterProps> = ({ onNotice }) => {
                     </a>
                   </li>
                 ))}
+
+                <li>
+                  {BUSINESS_LINK.url ? (
+                    <a
+                      href={BUSINESS_LINK.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sm text-[#D4AF37] transition-colors hover:text-[#F2D68A]"
+                    >
+                      <span>{BUSINESS_LINK.label}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleBusinessNotice}
+                      className="inline-flex cursor-pointer items-center gap-1.5 text-sm text-[#A6A6A6] transition-colors hover:text-[#F2D68A]"
+                    >
+                      <span>{BUSINESS_LINK.label}</span>
+                      <span className="font-mono-tech text-[10px] text-[#D4AF37]">
+                        (Soon)
+                      </span>
+                    </button>
+                  )}
+                </li>
               </ul>
             </nav>
 
@@ -109,7 +151,7 @@ export const Footer: React.FC<FooterProps> = ({ onNotice }) => {
               . All rights reserved.
             </p>
             <p className="font-mono-tech text-[11px] text-[#A6A6A6]">
-              Crafted with precision • Obsidian, Crimson &amp; Gold
+              Personal Portfolio • {PROFILE.ownerName}
             </p>
           </div>
         </div>

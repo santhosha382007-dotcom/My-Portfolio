@@ -1,12 +1,18 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import {
-  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
   useSpring,
 } from 'framer-motion';
-import { ArrowDown, ArrowRight, Pause, Play, ShieldCheck, Sparkles } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowRight,
+  Pause,
+  Play,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
 import heroPortrait from '../assets/hero-portrait.png';
 import { PROFILE } from '../data/profile';
 import { ParticleBackground } from './ParticleBackground';
@@ -24,23 +30,12 @@ export const Hero: React.FC<HeroProps> = ({
   onToggleAmbient,
 }) => {
   const prefersReducedMotion = useReducedMotion();
-  const [roleIndex, setRoleIndex] = useState(0);
 
   // Subtle interactive portrait parallax on desktop pointer movement
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const portraitX = useSpring(rawX, { stiffness: 120, damping: 24 });
   const portraitY = useSpring(rawY, { stiffness: 120, damping: 24 });
-
-  useEffect(() => {
-    if (prefersReducedMotion || ambientPaused) return;
-
-    const interval = window.setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % PROFILE.animatedRoles.length);
-    }, 3100);
-
-    return () => window.clearInterval(interval);
-  }, [prefersReducedMotion, ambientPaused]);
 
   const handlePointerMove = (event: React.MouseEvent<HTMLElement>) => {
     if (prefersReducedMotion || ambientPaused) return;
@@ -58,7 +53,10 @@ export const Hero: React.FC<HeroProps> = ({
 
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el?.scrollIntoView({
+      behavior: prefersReducedMotion || ambientPaused ? 'auto' : 'smooth',
+      block: 'start',
+    });
   };
 
   return (
@@ -94,75 +92,62 @@ export const Hero: React.FC<HeroProps> = ({
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-[#D4AF37]/30 bg-[#111111]/85 px-3.5 py-1.5 backdrop-blur-md"
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="mb-5 inline-flex flex-wrap items-center gap-2 rounded-2xl border border-[#D4AF37]/30 bg-[#111111]/85 px-3.5 py-1.5 backdrop-blur-md sm:rounded-full"
             >
               <ShieldCheck className="h-3.5 w-3.5 text-[#E02035]" aria-hidden="true" />
-              <span className="font-mono-tech text-[11px] font-medium tracking-[0.16em] text-[#F2D68A] uppercase">
-                {PROFILE.positioning}
+              <span className="font-mono-tech text-[11px] font-medium tracking-[0.14em] text-[#F2D68A] uppercase">
+                {PROFILE.degreeBadge}
               </span>
             </motion.div>
 
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ delay: 0.06, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="font-mono-tech text-sm font-medium tracking-[0.34em] text-[#D4AF37] uppercase"
             >
               {PROFILE.heroGreeting}
             </motion.p>
 
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.14, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ delay: 0.12, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="font-display mt-3 text-4xl font-extrabold tracking-tight text-[#F5F2ED] sm:text-6xl xl:text-[4.35rem] xl:leading-[1.04]"
             >
               {PROFILE.heroHeading}
             </motion.h1>
 
-            {/* Animated Role Switcher */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
+            {/* Clear Recommended Headline */}
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.22, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 flex min-h-[2.25rem] items-center gap-3"
+              transition={{ delay: 0.18, duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+              className="font-mono-tech mt-4 flex items-center gap-3 text-base font-medium tracking-wide text-[#F2D68A] sm:text-lg"
             >
               <span
                 aria-hidden="true"
                 className="h-2 w-2 shrink-0 rounded-full bg-[#E02035] shadow-[0_0_12px_#E02035]"
               />
-              <div className="relative overflow-hidden">
-                <AnimatePresence mode="wait">
-                  <motion.p
-                    key={PROFILE.animatedRoles[roleIndex]}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-                    className="font-mono-tech text-base font-medium tracking-wide text-[#F2D68A] sm:text-lg"
-                  >
-                    {PROFILE.animatedRoles[roleIndex]}
-                  </motion.p>
-                </AnimatePresence>
-              </div>
-            </motion.div>
+              <span>{PROFILE.headline}</span>
+            </motion.p>
 
             {/* Primary Tagline */}
             <motion.p
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.28, duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ delay: 0.24, duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
               className="mt-5 text-xl font-semibold tracking-tight text-[#F5F2ED] sm:text-2xl"
             >
               &ldquo;{PROFILE.tagline}&rdquo;
             </motion.p>
 
-            {/* Supporting Copy */}
+            {/* Supporting Intro Copy */}
             <motion.p
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.34, duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ delay: 0.3, duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
               className="mt-4 max-w-xl text-base leading-relaxed text-[#A6A6A6] sm:text-[1.05rem]"
             >
               {PROFILE.heroSupportingText}
@@ -170,17 +155,17 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Action Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ delay: 0.35, duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
               className="mt-8 flex w-full flex-wrap items-center gap-4 sm:w-auto"
             >
               <button
                 type="button"
                 onClick={() => scrollToSection('projects')}
-                className="group inline-flex flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-full border border-[#D4AF37]/65 bg-gradient-to-r from-[#A30F20] via-[#B81326] to-[#870C1A] px-7 py-3.5 text-sm font-semibold tracking-wide text-[#F5F2ED] shadow-[0_10px_30px_rgba(163,15,32,0.42)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F2D68A] hover:shadow-[0_14px_36px_rgba(224,32,53,0.48)] sm:flex-none"
+                className="motion-lift group inline-flex flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-full border border-[#D4AF37]/65 bg-gradient-to-r from-[#A30F20] via-[#B81326] to-[#870C1A] px-7 py-3.5 text-sm font-semibold tracking-wide text-[#F5F2ED] shadow-[0_10px_30px_rgba(163,15,32,0.42)] transition-all duration-300 hover:border-[#F2D68A] hover:shadow-[0_14px_36px_rgba(224,32,53,0.48)] sm:flex-none"
               >
-                <span>Explore My Work</span>
+                <span>View Projects</span>
                 <ArrowRight
                   className="h-4 w-4 text-[#F2D68A] transition-transform duration-300 group-hover:translate-x-1"
                   aria-hidden="true"
@@ -190,18 +175,18 @@ export const Hero: React.FC<HeroProps> = ({
               <button
                 type="button"
                 onClick={() => scrollToSection('contact')}
-                className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#D4AF37]/40 bg-[#111111]/85 px-7 py-3.5 text-sm font-semibold tracking-wide text-[#F2D68A] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F2D68A] hover:bg-[#D4AF37]/10 sm:flex-none"
+                className="motion-lift inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#D4AF37]/40 bg-[#111111]/85 px-7 py-3.5 text-sm font-semibold tracking-wide text-[#F2D68A] backdrop-blur-md transition-all duration-300 hover:border-[#F2D68A] hover:bg-[#D4AF37]/10 sm:flex-none"
               >
-                <span>Let&apos;s Connect</span>
+                <span>Contact Me</span>
               </button>
             </motion.div>
 
-            {/* Social Row + WCAG 2.2.2 Ambient Motion Control */}
+            {/* Social Row + WCAG 2.2.2 Motion Pause Control */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.48, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-9 flex w-full flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6"
+              transition={{ delay: 0.4, duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-8 flex w-full flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6"
             >
               <SocialLinksBar onPlaceholderClick={onNotice} variant="compact" />
 
@@ -227,15 +212,18 @@ export const Hero: React.FC<HeroProps> = ({
             </motion.div>
           </div>
 
-          {/* Right Column: Cinematic Portrait Composition */}
+          {/* Right Column: Portrait Composition */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ delay: 0.16, duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ delay: 0.14, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end"
           >
             <motion.div
-              style={{ x: portraitX, y: portraitY }}
+              style={{
+                x: ambientPaused || prefersReducedMotion ? 0 : portraitX,
+                y: ambientPaused || prefersReducedMotion ? 0 : portraitY,
+              }}
               className="animate-subtle-float relative w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[440px]"
             >
               {/* Crimson & Gold Rim Aura Behind Portrait */}
@@ -254,11 +242,10 @@ export const Hero: React.FC<HeroProps> = ({
                 className="pointer-events-none absolute -right-2.5 -bottom-2.5 z-20 h-9 w-9 rounded-br-2xl border-r-2 border-b-2 border-[#E02035]/80"
               />
 
-              {/* Transparent Portrait Frame (No Black Background Box) */}
               <div className="relative overflow-hidden rounded-[1.75rem] border border-[#D4AF37]/25 bg-transparent pt-4">
                 <img
                   src={heroPortrait}
-                  alt="Santhosh A. portrait in a black blazer and white shirt"
+                  alt="Santhosh A., Computer Science and Engineering student specializing in Cyber Security"
                   width={470}
                   height={718}
                   fetchPriority="high"
@@ -267,17 +254,17 @@ export const Hero: React.FC<HeroProps> = ({
                 />
 
                 {/* Minimal Editorial Identity Strip */}
-                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-xl border border-[#D4AF37]/30 bg-[#080808]/75 px-4 py-3 backdrop-blur-md">
+                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-xl border border-[#D4AF37]/30 bg-[#080808]/80 px-4 py-3 backdrop-blur-md">
                   <div>
                     <p className="font-display text-sm font-bold tracking-[0.22em] text-[#F2D68A]">
-                      SANTHOSH
+                      SANTHOSH A.
                     </p>
                     <p className="font-mono-tech mt-0.5 text-[11px] text-[#A6A6A6]">
                       B.E. CSE (Cyber Security)
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E02035]/40 bg-[#A30F20]/25 px-2.5 py-1 text-[11px] font-medium text-[#F5F2ED]">
-                    <Sparkles className="h-3 w-3 text-[#F2D68A]" aria-hidden="true" />
+                  <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#E02035]/40 bg-[#A30F20]/25 px-2.5 py-1 text-[11px] font-medium text-[#F5F2ED]">
+                    <Sparkles className="h-3 w-3 shrink-0 text-[#F2D68A]" aria-hidden="true" />
                     2025–2029
                   </span>
                 </div>

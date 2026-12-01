@@ -1,14 +1,14 @@
 export type SkillCategoryId =
   | 'programming'
-  | 'frontend'
-  | 'backend'
-  | 'database'
+  | 'web'
+  | 'databases'
   | 'cybersecurity'
   | 'tools';
 
 export interface SkillItem {
   name: string;
   note: string;
+  learning?: boolean;
 }
 
 export interface SkillCategory {
@@ -19,75 +19,64 @@ export interface SkillCategory {
   skills: SkillItem[];
 }
 
-// Editable technical skills catalog.
-// Intentionally omits fabricated proficiency percentages, experience years, or expertise levels.
+// Technical skills grouped into 5 focused categories without fabricated percentages.
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'programming',
     title: 'Programming',
     code: 'CORE // 01',
-    summary: 'Foundational languages for problem solving, scripting, and systems thinking.',
+    summary: 'Languages used across coursework, problem solving, and projects.',
     skills: [
-      { name: 'Python', note: 'Scripting, automation & AI exploration' },
-      { name: 'JavaScript', note: 'Interactive web & full-stack applications' },
-      { name: 'C', note: 'Core computer science & systems fundamentals' },
+      { name: 'Python', note: 'Scripting, problem solving, and automation logic' },
+      { name: 'JavaScript', note: 'Interactive web UI and Node.js applications' },
+      { name: 'C', note: 'Core programming fundamentals and embedded logic' },
     ],
   },
   {
-    id: 'frontend',
-    title: 'Frontend',
-    code: 'UI // 02',
-    summary: 'Building responsive, accessible, and cinematic user interfaces.',
+    id: 'web',
+    title: 'Web Development',
+    code: 'WEB // 02',
+    summary: 'Frontend and backend technologies used in web projects and internships.',
     skills: [
-      { name: 'HTML', note: 'Semantic structure & modern accessibility' },
-      { name: 'CSS', note: 'Responsive layouts, visual systems & motion' },
-      { name: 'React', note: 'Component-driven interactive web applications' },
+      { name: 'HTML & CSS', note: 'Semantic markup, responsive layouts, accessibility' },
+      { name: 'React', note: 'Component-based interfaces and interactive state' },
+      { name: 'Node.js', note: 'Server-side JavaScript runtime and API services' },
+      { name: 'Express.js', note: 'REST routes, middleware, and backend structure', learning: true },
     ],
   },
   {
-    id: 'backend',
-    title: 'Backend',
-    code: 'API // 03',
-    summary: 'Designing clean server-side logic and RESTful application architectures.',
+    id: 'databases',
+    title: 'Databases',
+    code: 'DATA // 03',
+    summary: 'Relational and document databases used in academic and project builds.',
     skills: [
-      { name: 'Node.js', note: 'Event-driven JavaScript runtime' },
-      { name: 'Express.js', note: 'Structured routing & middleware services' },
-    ],
-  },
-  {
-    id: 'database',
-    title: 'Database',
-    code: 'DATA // 04',
-    summary: 'Modeling structured relational records and flexible document collections.',
-    skills: [
-      { name: 'MongoDB', note: 'Document-oriented NoSQL data storage' },
-      { name: 'MySQL', note: 'Relational schemas & structured SQL queries' },
+      { name: 'MySQL', note: 'Relational tables, schema design, and SQL queries' },
+      { name: 'MongoDB', note: 'Document modeling for Node.js web apps', learning: true },
     ],
   },
   {
     id: 'cybersecurity',
-    title: 'Cyber Security',
-    code: 'SEC // 05',
-    summary: 'Academic specialization in networking, defensive concepts, and threat awareness.',
+    title: 'Cybersecurity / Networking',
+    code: 'SEC // 04',
+    summary: 'Core focus of my undergraduate specialization and lab practice.',
     skills: [
-      { name: 'Computer Networking', note: 'Protocols, packet flow & network models' },
-      { name: 'Network Security Fundamentals', note: 'Defense-in-depth & core security controls' },
-      { name: 'Kali Linux', note: 'Security research & lab environment tooling' },
-      { name: 'Security Awareness', note: 'Phishing defense & safe digital hygiene' },
+      { name: 'Computer Networking', note: 'OSI/TCP-IP models, protocols, and packet flow' },
+      { name: 'Network Security Fundamentals', note: 'Defense basics, firewalls, and safe defaults', learning: true },
+      { name: 'Kali Linux', note: 'Lab exploration and security tooling basics', learning: true },
+      { name: 'Phishing & Threat Awareness', note: 'Recognizing social engineering patterns' },
     ],
   },
   {
     id: 'tools',
-    title: 'Development Tools',
-    code: 'OPS // 06',
-    summary: 'Everyday developer environment for version control, API testing, and Linux workflows.',
+    title: 'Tools',
+    code: 'OPS // 05',
+    summary: 'Development, version control, CMS, and testing tools used regularly.',
     skills: [
-      { name: 'Visual Studio Code', note: 'Primary code editing & debugging workspace' },
-      { name: 'Git', note: 'Distributed version control & branching' },
-      { name: 'GitHub', note: 'Repository hosting & collaborative workflows' },
-      { name: 'Postman', note: 'API inspection, testing & documentation' },
-      { name: 'Linux', note: 'Command-line productivity & system navigation' },
-      { name: 'WordPress', note: 'Theme & plugin customization, CMS deployment & maintenance' },
+      { name: 'VS Code', note: 'Primary code editing and debugging workspace' },
+      { name: 'Git & GitHub', note: 'Version control, branching, and project hosting' },
+      { name: 'Postman', note: 'Testing and inspecting REST API requests' },
+      { name: 'Linux', note: 'Command-line navigation and shell workflows' },
+      { name: 'WordPress', note: 'Theme/plugin setup, content updates, and site maintenance' },
     ],
   },
 ];

@@ -81,7 +81,7 @@ export default async function handler(req, res) {
       ok: true,
       provider: result.provider,
       messageId: result.messageId,
-      message: 'Thank you for reaching out. Your message has been delivered directly to Santhosh A. We will get back to you shortly.',
+      message: 'Thank you for reaching out. Your message has been delivered directly to Santhosh A. I will get back to you shortly.',
     });
   } catch (error) {
     console.error('[api/contact] Failed to send email:', error);
