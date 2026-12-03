@@ -31,14 +31,15 @@ export const NAV_ITEMS: NavItem[] = [
 
 /**
  * Last navigation item pointing to the separate AATHIAA Venture Solutions website.
- * Set `VITE_AATHIAA_URL` in environment variables or replace `null` with the live URL when deployed.
+ * Override via `VITE_AATHIAA_URL` in environment variables if the domain changes.
  */
 export const BUSINESS_LINK: BusinessLinkConfig = {
   id: 'business',
   label: 'My Business',
   companyName: 'AATHIAA Venture Solutions',
   url:
-    (import.meta.env.VITE_AATHIAA_URL as string | undefined)?.trim() || null,
+    (import.meta.env.VITE_AATHIAA_URL as string | undefined)?.trim() ||
+    'https://aathiaa-portfolio-7zzy.onrender.com',
 };
 
 export const PROFILE = {

@@ -43,4 +43,4 @@ All personal information, links, skills, projects, timeline entries, and achieve
 
 ### Linking the Separate AATHIAA Website
 
-Set `VITE_AATHIAA_URL` in your environment (or update `BUSINESS_LINK.url` in `src/data/profile.ts`) when the separate **AATHIAA Venture Solutions** website is live. Until configured, **My Business** remains the final navigation item and displays a non-broken "Launching Soon" notice.
+**My Business** in the navigation bar and footer redirects to the separate **AATHIAA Venture Solutions** website (`https://aathiaa-portfolio-7zzy.onrender.com`). You can override this URL anytime via `VITE_AATHIAA_URL` in your environment variables or by updating `BUSINESS_LINK.url` in `src/data/profile.ts`.

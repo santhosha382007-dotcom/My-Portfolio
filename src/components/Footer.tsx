@@ -104,6 +104,7 @@ export const Footer: React.FC<FooterProps> = ({
                       href={BUSINESS_LINK.url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`${BUSINESS_LINK.label} — ${BUSINESS_LINK.companyName} (opens in new tab)`}
                       className="inline-flex items-center gap-1 text-sm text-[#D4AF37] transition-colors hover:text-[#F2D68A]"
                     >
                       <span>{BUSINESS_LINK.label}</span>
